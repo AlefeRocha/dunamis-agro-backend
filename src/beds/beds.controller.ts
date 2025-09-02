@@ -1,0 +1,45 @@
+import {
+  Controller,
+  Get,
+  Post,
+  Body,
+  Patch,
+  Param,
+  Delete,
+  UseGuards,
+} from '@nestjs/common';
+import { BedsService } from './beds.service';
+import { CreateBedDto } from './dto/create-bed.dto';
+import { UpdateBedDto } from './dto/update-bed.dto';
+import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
+
+@Controller('beds')
+@UseGuards(JwtAuthGuard)
+export class BedsController {
+  constructor(private readonly bedsService: BedsService) {}
+
+  @Post()
+  create(@Body() createBedDto: CreateBedDto) {
+    return this.bedsService.create(createBedDto);
+  }
+
+  @Get()
+  findAll() {
+    return this.bedsService.findAll();
+  }
+
+  @Get(':id')
+  findOne(@Param('id') id: string) {
+    return this.bedsService.findOne(id);
+  }
+
+  @Patch(':id')
+  update(@Param('id') id: string, @Body() updateBedDto: UpdateBedDto) {
+    return this.bedsService.update(id, updateBedDto);
+  }
+
+  @Delete(':id')
+  remove(@Param('id') id: string) {
+    return this.bedsService.remove(id);
+  }
+}
